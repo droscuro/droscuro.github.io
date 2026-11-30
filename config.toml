@@ -1,0 +1,96 @@
+base_url = "https://droscu.ro"
+title = "droscu.ro"
+description = "Guarida del Dr. Oscuro — notas de homelab, Home Assistant y herramientas propias."
+default_language = "es"
+theme = "tabi"
+
+compile_sass = true
+minify_html = true
+build_search_index = true
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+taxonomies = [{ name = "tags", feed = true }]
+
+[search]
+include_title = true
+include_description = true
+include_path = true
+include_content = true
+index_format = "elasticlunr_json"
+
+[markdown]
+bottom_footnotes = true
+smart_punctuation = true
+external_links_class = "external"
+github_alerts = true
+
+[markdown.highlighting]
+light_theme = "catppuccin-latte"
+dark_theme = "catppuccin-frappe"
+style = "class"
+error_on_missing_language = false
+
+[extra]
+author = "droscuro"
+
+# Estética: skin rojo rebelde/médico siguiendo el tema del sistema + interruptor manual
+skin = "red"
+default_theme = ""
+theme_switcher = true
+browser_theme_color = ["#ffffff", "#1f1f1f"]
+
+# Favicons (el SVG adaptativo y apple-touch-icon se inyectan en templates/tabi/extend_head.html)
+favicon = "favicon-32x32.png"
+
+# Tipografía y lectura
+override_serif_with_sans = false
+enable_subset = true
+custom_subset = false
+copy_button = true
+show_reading_time = true
+show_date = true
+post_listing_date = "date"
+show_author = false
+show_previous_next_article_links = true
+toc = false
+separator = "•"
+
+date_formats = [
+    { lang = "es", long = "d 'de' MMMM 'de' y", short = "d MMM y", archive = "dd MMM" },
+]
+
+# Navegación superior (Tabi traduce automáticamente name mediante i18n/es.toml)
+menu = [
+    { name = "blog", url = "blog", trailing_slash = true },
+    { name = "projects", url = "proyectos", trailing_slash = true },
+    { name = "tags", url = "tags", trailing_slash = true },
+    { name = "archive", url = "archivo", trailing_slash = true },
+]
+
+# Pie de página limpio: solo GitHub + RSS, sin correo electrónico
+feed_icon = true
+full_content_in_feed = false
+socials = [
+    { name = "GitHub", url = "https://github.com/droscuro", icon = "github" },
+]
+
+remote_repository_url = "https://github.com/droscuro/droscuro.github.io"
+remote_repository_git_platform = "github"
+remote_repository_branch = "main"
+show_remote_changes = true
+show_remote_source = true
+
+# CSP estricto (Tabi añade automáticamente gc.zgo.at y droscuro.goatcounter.com/count)
+enable_csp = true
+allowed_domains = [
+    { directive = "font-src", domains = ["'self'", "data:"] },
+    { directive = "img-src", domains = ["'self'", "https://*", "data:"] },
+    { directive = "style-src", domains = ["'self'"] },
+]
+
+# Analítica ligera sin cookies (GoatCounter)
+[extra.analytics]
+service = "goatcounter"
+id = "droscuro"
+do_not_track = true
