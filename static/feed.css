@@ -1,0 +1,135 @@
+:root {
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --fg: #18181b;
+  --muted: #52525b;
+  --accent: #ca4963;
+  --border: #e4e4e7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f1f1f;
+    --surface: #28282b;
+    --fg: #e5e7eb;
+    --muted: #a1a1aa;
+    --accent: #ea535f;
+    --border: #333338;
+  }
+}
+
+feed {
+  display: block;
+  box-sizing: border-box;
+  min-height: 100vh;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+:root {
+  background-color: var(--bg);
+}
+
+feed::before {
+  display: block;
+  content: "Este es el feed Atom de droscu.ro. Copia la URL de la barra de direcciones en tu lector RSS/Atom favorito para suscribirte.";
+  margin-bottom: 1.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background-color: var(--surface);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+feed > title {
+  display: block;
+  margin: 0 0 0.35rem;
+  color: var(--accent);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+feed > subtitle {
+  display: block;
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+feed > link[rel="alternate"] {
+  display: block;
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+}
+
+feed > link[rel="alternate"]::after {
+  content: "Web: " attr(href);
+}
+
+/* Ocultar metadatos técnicos de Atom en la vista de navegador */
+feed > id,
+feed > updated,
+feed > generator,
+feed > link[rel="self"],
+entry > id,
+entry > updated,
+entry > author,
+entry > content {
+  display: none;
+}
+
+entry {
+  display: block;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+entry > published {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+entry > title {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--fg);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+entry > summary {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+entry > link[rel="alternate"] {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  word-break: break-all;
+}
+
+entry > link[rel="alternate"]::after {
+  content: attr(href);
+}
