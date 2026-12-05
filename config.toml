@@ -34,8 +34,8 @@ error_on_missing_language = false
 [extra]
 author = "droscuro"
 
-# Estética: skin rojo rebelde/médico siguiendo el tema del sistema + interruptor manual
-skin = "red"
+# Estética: skin teal clínico siguiendo el tema del sistema + interruptor manual
+skin = "teal"
 default_theme = ""
 theme_switcher = true
 browser_theme_color = ["#ffffff", "#1f1f1f"]
